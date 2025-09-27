@@ -1,0 +1,28 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             version="3.0">
+    <persistence-unit name="UserCategoryPU">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Liệt kê entity -->
+        <class>vn.iotstar.usercategory.entity.User</class>
+        <class>vn.iotstar.usercategory.entity.Category</class>
+
+        <properties>
+            <!-- Driver JDBC cho SQL Server -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.microsoft.sqlserver.jdbc.SQLServerDriver"/>
+            
+            <!-- URL JDBC -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlserver://LAPTOP-8B7KBKPJ:1433;databaseName=QLUsers;trustServerCertificate=true"/>
+            
+            <!-- User & Password -->
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value="Thi272005@"/>
+
+            <!-- Hibernate config -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServerDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
